@@ -14,8 +14,9 @@ and the docstring-only diff after it) and `SinkReset/Plan.lean`, whose proofs we
 development. `Challenge.lean`, `Solution.lean` and `SinkReset/Basic.lean`, which hold the statements of record and
 the definitions they use, are the same files on both sides of that commit (the §8 row quoting `git diff --stat`
 at 1db501f072e8). The approval of 2026-10-26, the CI comparator run and the Palomar registrations are all of
-commits before the compression; the compressed development has had no formalize judgment and no comparator run
-(§8, rows `NOT RUN`). Nothing in this file may describe a build, count or check except by quoting the command
+commits before the compression; the compressed development has had no formalize judgment (§8, row `NOT RUN`). The
+CI comparator accepted it at commit 2aab9dd224f8, whose Lean sources are those of 1db501f072e8 (§8, the two rows
+at 2aab9dd224f8). Nothing in this file may describe a build, count or check except by quoting the command
 and its output.
 
 ## 1. Informal statements and status
@@ -381,6 +382,8 @@ is a row with outcome `NOT RUN`.
 
 | date | command | commit | quoted output |
 |---|---|---|---|
+| 2026-12-11 | `./scripts/verify-comparator.sh` (CI job "Check statement against solution", GitHub Actions run 48811795815, https://github.com/benkeene/sink-reset-thresholds/actions/runs/48811795815) | 2aab9dd224f8 | con-ron: accepted 7529 declarations (--verified) ⏎ con-ron kernel accepts the solution ⏎ nanoda kernel accepts the solution ⏎ Lean default kernel accepts the solution ⏎ Your solution is okay! ⏎ jobs: Check metadata and Apache licence: success; Check where the README sends a submitter: success; Build with Lean: success; Check statement against solution: success |
+| 2026-12-11 | `git diff --stat 1db501f 2aab9dd -- '*.lean' lakefile.toml lean-toolchain lake-manifest.json comparator.json records.yaml conductor.toml` (Lean sources unchanged between the audited commit and the commit CI ran on) | 2aab9dd224f8 | rc=0 (no output) |
 | 2026-12-11 | `git diff --stat a63d7a7 1db501f -- '*.lean' lakefile.toml lean-toolchain lake-manifest.json comparator.json records.yaml conductor.toml` (Lean sources since a63d7a7: SinkReset/Plan.lean only) | 1db501f072e8 | ` SinkReset/Plan.lean \| 2023 ++++++++++++--------------------------------------- ⏎ 1 file changed, 474 insertions(+), 1549 deletions(-)` |
 | 2026-12-11 | `lake build` (lake build; P-audit clone at this commit) | 1db501f072e8 | Build completed successfully (8966 jobs). ⏎ rc=0 seconds=25.42 (audit quote `003-lake-build.txt`) |
 | 2026-12-11 | `lake env lean --json <audit>/job/sweep-solution.lean` (AxiomAudit (axiom sweep); P-audit) | 1db501f072e8 | exit code 0: SWEEP 115 constants checked, 0 flagged (audit quote `005-sweep-solution.txt`) |
