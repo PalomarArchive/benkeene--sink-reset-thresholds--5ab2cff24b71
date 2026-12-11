@@ -26,7 +26,8 @@ status:
   scope: >-
     The four statements of record are stated in Challenge.lean, whose record bodies are deliberate sorry
     placeholders checked against Solution.lean by the comparator, and proved in Solution.lean, each by one term
-    naming its _dev copy in SinkReset.Plan (the development library, 2100 lines, no sorry). Not formalized:
+    naming its _dev copy in SinkReset.Plan (the development library, 1074 lines, no sorry; compressed from 2149
+    lines after verification, CORRESPONDENCE.md section 7). Not formalized:
     M(n,k) as a supremum, the Lipin-Volkov conjecture and its ceiling-sum form beyond k = 1 or n <= k+3, the
     prose equivalence of AliceWins with a winning strategy (CORRESPONDENCE.md section 3), and PROOF.md
     Appendix A (computation). Build and audit: CORRESPONDENCE.md section 8, quoted rows (lake build,

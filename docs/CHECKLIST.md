@@ -7,6 +7,11 @@ and GitHub Actions run 40323934155. Every quoted check ran at commit 1eed040421f
 source is the Challenge.lean module docstring (CORRESPONDENCE.md §8, the `git diff --stat` row at d041020a04af),
 so items 1–7 cover the Lean sources of every later docs commit. Items 13–15 are for the commit to submit.
 
+Note (2026-12-11). `SinkReset/Plan.lean` was compressed at commit 1db501f072e8 (`docs/COMPRESSION.md`), after
+both Palomar versions were registered. The ticks below are for the development as registered and are left as
+they were; they do not cover the compressed file. Its checks are the CORRESPONDENCE.md §8 rows dated 2026-12-11.
+A submission of the compressed development needs this checklist run again from item 1.
+
 - [x] 1. `lake build`, all targets  (pipeline)
       command: lake build
       expect:  exit 0; `declaration uses 'sorry'` only at the deliberate Challenge.lean records

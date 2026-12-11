@@ -8,8 +8,15 @@ one term naming its `_dev` copy in `SinkReset/Plan.lean`, whose development was 
 a row of §8, each naming the commit it ran at; the Lean sources, lakefile, toolchain, manifest, comparator,
 `records.yaml` and `conductor.toml` have not changed since commit 1f2b0df9da90 except the module docstring of
 `Challenge.lean` (commit d041020a04af; the §8 rows quoting `git diff --stat` show the empty diff up to 1eed040421fe
-and the docstring-only diff after it), so a row at any later commit covers these sources. Nothing in this file
-may describe a build, count or check except by quoting the command and its output.
+and the docstring-only diff after it) and `SinkReset/Plan.lean`, whose proofs were compressed at commit 1db501f072e8
+(2026-12-11; §7, "Compression after verification"). A row at a commit from 1f2b0df9da90 up to, and not including,
+1db501f072e8 covers the development as the run wrote it; only the rows at 1db501f072e8 cover the compressed
+development. `Challenge.lean`, `Solution.lean` and `SinkReset/Basic.lean`, which hold the statements of record and
+the definitions they use, are the same files on both sides of that commit (the §8 row quoting `git diff --stat`
+at 1db501f072e8). The approval of 2026-10-26, the CI comparator run and the Palomar registrations are all of
+commits before the compression; the compressed development has had no formalize judgment and no comparator run
+(§8, rows `NOT RUN`). Nothing in this file may describe a build, count or check except by quoting the command
+and its output.
 
 ## 1. Informal statements and status
 
@@ -153,8 +160,10 @@ by resetting, which never arises in the records since every position reached fro
 
 Formalized and proved (§8 rows): the Theorem of PROOF.md §5 in its full hypothesis `k = 1 ∨ n ≤ k + 3`, as an
 upper and a lower bound, and its instance `(5,2)`. The development proves more than the records: `Plan.lower`
-(Plan.lean:2113) gives the lower bound for `k = 1 ∨ n ≤ 2 * k + 1`, and `Plan.cycle_sharp` (Plan.lean:1821) holds
-for every `k, m ≥ 1`; nothing extends the upper bound beyond `n ≤ k + 3` (PROOF.md Remark 2).
+(Plan.lean:1041) gives the lower bound for `k = 1 ∨ n ≤ 2 * k + 1`, and the private `Plan.cycle_exists`
+(Plan.lean:922) holds for every `k, m ≥ 1`; nothing extends the upper bound beyond `n ≤ k + 3` (PROOF.md Remark 2).
+(Line numbers at commit 1db501f072e8. Before it the same two facts were `Plan.lower`, Plan.lean:2113, and
+`Plan.cycle_sharp`, Plan.lean:1821.)
 
 Informal only: `M(n,k)` as a supremum (the two records say the supremum is attained and equals `f k n`); the
 equivalence of the Alice-first and Bob-first games (Lemma 1(a)), which the definition builds in; the argument that
@@ -267,6 +276,103 @@ Human sessions (commits made by hand on a stream worktree, judged like a session
 - `human-A-r1-h1` (3f354441fbad): opus-A-r1-s1's commit 0158e05, rejected only for its added section/variable/omit commands and a judge bug on sorry-bodied definitions; binders made explicit by hand, same proofs
 <!-- conductor:provenance:end -->
 
+### Compression after verification (commit 1db501f072e8, 2026-12-11)
+
+The table above is the run's record. It describes `SinkReset/Plan.lean` up to commit a63d7a7 and is not edited;
+most of the declarations it lists no longer exist. At commit 1db501f072e8 the file was rewritten outside any
+conductor run, in a Claude Code session of Ben Keene with Claude Fable 5.2, by the procedure of
+`docs/COMPRESSION.md`. Claude Fable 5.2 wrote every changed line and the commit carries its `Co-Authored-By`
+trailer. No conductor judge and no second model reviewed the rewrite; the checks that ran on it are the §8 rows at
+that commit.
+
+Removed: the 66 declarations that no statement of record depends on, found by walking the constants reachable
+from the four records in the built environment (`tools/compress/leancompress.py dead`). They are the plan-layer
+definitions `active`, `ResetOn`, `Within`, `SC`, `Z`, `Y`, `Distances`, `potential`, `kill`, `transposition`,
+`predecessor`, `path`, `shift`, `cycle`, `cycleWeight`, `cycleDelta`, `delay`, `cycleRank` and the theorems
+stated with them. The records were already proved from private copies of those theorems with the definitions
+written out (the primed names, and `path_exists`, `transposition_exists`, `cycle_exists`). Two of the removed
+definitions come back in use: `IsDist` is `Distances` and `bad` is `Y`, and the proofs of the records are now
+stated with them. Three further helpers went in the restructuring: `trap_aux` (merged into `trap`), `wins_mono`
+and `f_one_sum` (no longer used).
+
+The 69 declarations of the file at 1db501f072e8, in file order. "Statement unchanged" means the type is the same
+term as before (equal type hash, `leancompress.py fingerprint`); a primed former name means the row's declaration
+is the former private copy, and the plan theorem that carried the unprimed name is among the removed. Every
+proof was at least re-typeset, so the proof text of each row is of this commit; the last column is the part of
+`docs/PROOF.md` the declaration formalizes, as its docstring says.
+
+| declaration | kind | relation to the development at a63d7a7 | PROOF.md |
+|---|---|---|---|
+| `SinkReset.Plan.f_succ` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.f_mono` | private theorem | new | — |
+| `SinkReset.Plan.f_small` | theorem | statement unchanged | §5 |
+| `SinkReset.Plan.f_cycle` | private theorem | statement unchanged; was `f_cycle'` | §5 |
+| `SinkReset.Plan.f_split` | theorem | statement unchanged | Lemma 4 |
+| `SinkReset.Plan.f_lower_aux` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.act_append` | theorem | statement unchanged | — |
+| `SinkReset.Plan.act_nil` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.word_append` | theorem | statement unchanged | — |
+| `SinkReset.Plan.word_cons` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.word_nil` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.word_single` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.word_take` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.word_drop` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.act_zero` | theorem | statement unchanged | — |
+| `SinkReset.Plan.eq_zero_of_erase_eq_empty` | private theorem | new | — |
+| `SinkReset.Plan.image_active_le` | private theorem | statement unchanged; was `image_active_le'` | — |
+| `SinkReset.Plan.kill_decreases` | private theorem | statement unchanged; was `kill_decreases'` | §0 |
+| `SinkReset.Plan.active_univ_card` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.active_card_le` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.wins_word` | private theorem | statement unchanged; was `wins_word'` | Lemma 1(b) |
+| `SinkReset.Plan.wins_one` | private theorem | restated; was `one_game_iff` | Lemma 12 |
+| `SinkReset.Plan.trap` | theorem | statement unchanged | Lemmas 5, 7(b) |
+| `SinkReset.Plan.wins_of_rank` | private theorem | statement unchanged; was `wins_of_rank'` | Lemmas 13, 14 |
+| `SinkReset.Plan.IsDist` | def | restated; was `Distances` | §0 |
+| `SinkReset.Plan.dist_exists` | private theorem | restated | — |
+| `SinkReset.Plan.bad` | def | restated; was `Y` | §2 |
+| `SinkReset.Plan.mem_bad` | private theorem | restated; was `mem_Y_iff` | — |
+| `SinkReset.Plan.dist_of_isAk` | private theorem | new | — |
+| `SinkReset.Plan.dist_zero` | private theorem | restated | — |
+| `SinkReset.Plan.dist_eq_zero` | private theorem | restated | — |
+| `SinkReset.Plan.dist_le_succ` | private theorem | restated | — |
+| `SinkReset.Plan.dist_step` | private theorem | restated | — |
+| `SinkReset.Plan.dist_surj` | private theorem | restated; was `dist_chain` | — |
+| `SinkReset.Plan.dist_card_le` | private theorem | restated; was `card_le_of_values` | — |
+| `SinkReset.Plan.short_kill` | private theorem | restated; was `short_kill'` | Lemma 2 |
+| `SinkReset.Plan.classical_bound` | private theorem | restated; was `classical_bound'` | Lemma 2 |
+| `SinkReset.Plan.mem_bad_iff_dist` | private theorem | restated; was `mem_Y_of_dist` | §2 |
+| `SinkReset.Plan.dist_le_bad` | private theorem | restated; was `dist_le_Y` | Lemma 6(b) |
+| `SinkReset.Plan.dist_two_of_bad` | private theorem | restated; was `dist_two_of_Y` | Lemma 6(a) |
+| `SinkReset.Plan.lift_word` | theorem | restated | Lemma 3 |
+| `SinkReset.Plan.push_act` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.pull_act` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.wins_push` | theorem | statement unchanged | Lemma 3 |
+| `SinkReset.Plan.wins_pull` | theorem | restated | Lemma 3 |
+| `SinkReset.Plan.closed_set_of_not_sc` | private theorem | statement unchanged; was `closed_set_of_not_sc'` | Lemma 3 |
+| `SinkReset.Plan.emb_of_finset` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.closed_reduction` | theorem | restated | Lemma 3 |
+| `SinkReset.Plan.greedy` | private theorem | restated; was `greedy'` | Lemma 8 |
+| `SinkReset.Plan.escape` | private theorem | restated; was `escape'` | Lemma 5 |
+| `SinkReset.Plan.few_bad` | private theorem | restated; was `few_bad'` | Lemma 5 |
+| `SinkReset.Plan.two_bad` | private theorem | restated; was `two_bad'` | Proposition 9, Lemma 7 |
+| `SinkReset.Plan.sc_upper` | private theorem | statement unchanged; was `sc_upper'` | Proposition 9 |
+| `SinkReset.Plan.upper_ge_two` | private theorem | statement unchanged | Proposition 10 |
+| `SinkReset.Plan.upper` | private theorem | statement unchanged; was `upper'` | Proposition 10 |
+| `SinkReset.Plan.potential_bound` | private theorem | statement unchanged; was `potential_bound'` | Lemma 11 |
+| `SinkReset.Plan.pot_perm` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.pot_kill` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.cyc_iter` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.cyc_token` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.cyc_delta_lt` | private theorem | statement unchanged | — |
+| `SinkReset.Plan.path_exists` | private theorem | statement unchanged | Lemma 13 |
+| `SinkReset.Plan.transposition_exists` | private theorem | statement unchanged | Lemma 12 |
+| `SinkReset.Plan.cycle_exists` | private theorem | statement unchanged | Lemma 14 |
+| `SinkReset.Plan.lower` | theorem | statement unchanged | §5 Theorem |
+| `SinkReset.reset_word_le_of_isAk_dev` | theorem | statement unchanged | §5 Theorem |
+| `SinkReset.exists_isAk_reset_ge_dev` | theorem | statement unchanged | §5 Theorem |
+| `SinkReset.five_two_reset_word_le_dev` | theorem | statement unchanged | §5 Theorem |
+| `SinkReset.five_two_exists_isAk_reset_ge_dev` | theorem | statement unchanged | §5 Theorem |
+
 ## 8. Build and audit record
 
 Every row is a quoted command output: the exact command, the commit it ran on, and its output (exit code and
@@ -275,6 +381,16 @@ is a row with outcome `NOT RUN`.
 
 | date | command | commit | quoted output |
 |---|---|---|---|
+| 2026-12-11 | `git diff --stat a63d7a7 1db501f -- '*.lean' lakefile.toml lean-toolchain lake-manifest.json comparator.json records.yaml conductor.toml` (Lean sources since a63d7a7: SinkReset/Plan.lean only) | 1db501f072e8 | ` SinkReset/Plan.lean \| 2023 ++++++++++++--------------------------------------- ⏎ 1 file changed, 474 insertions(+), 1549 deletions(-)` |
+| 2026-12-11 | `lake build` (lake build; P-audit clone at this commit) | 1db501f072e8 | Build completed successfully (8966 jobs). ⏎ rc=0 seconds=25.42 (audit quote `003-lake-build.txt`) |
+| 2026-12-11 | `lake env lean --json <audit>/job/sweep-solution.lean` (AxiomAudit (axiom sweep); P-audit) | 1db501f072e8 | exit code 0: SWEEP 115 constants checked, 0 flagged (audit quote `005-sweep-solution.txt`) |
+| 2026-12-11 | `lake env lean --json <audit>/job/sweep-challenge.lean` (AxiomAudit (axiom sweep); P-audit) | 1db501f072e8 | exit code 0: SWEEP 36 constants checked, 4 flagged (the four deliberate `sorry` record bodies of Challenge.lean; audit quote `006-sweep-challenge.txt`) |
+| 2026-12-11 | `lake env leanchecker SinkReset.Basic`; `lake env leanchecker Challenge`; `lake env leanchecker Solution`; `lake env leanchecker SinkReset.Plan` (leanchecker, one call per module; P-audit) | 1db501f072e8 | rc=0 seconds=17.37 ⏎ rc=0 seconds=17.37 ⏎ rc=0 seconds=17.37 ⏎ rc=0 seconds=18.18 (audit quotes `007`–`010`) |
+| 2026-12-11 | `lake env lean --run <audit>/job/fidelity/Fidelity.lean <audit>/job/fidelity/fidelity-config.json` (statement fidelity (Challenge = Solution); P-audit) | 1db501f072e8 | {"challenge_constants":3868,"detail":"","fidelity":"EQUAL","records":4,"solution_constants":8260,"stage":"done"} ⏎ rc=0 seconds=7.43 (audit quote `016-fidelity.txt`) |
+| 2026-12-11 | `conductor audit <clone>` (lean-cheat-check ladder, mode full, allowlist propext, Classical.choice, Quot.sound) | 1db501f072e8 | AUDIT sinkresetthresholds@1db501f072e8 full: CLEAN \| L0 clean \| L1 0 C / 0 H / 4 M \| L2 115 checked, 0 flagged; Challenge 36 checked, 4 flagged (4 expected sorryAx) \| L3 rc 0 on 4/4 modules \| L4 type hashes equal 4/4; structural EQUAL; list-order ok ⏎ Not checked: leanchecker --fresh (Mathlib oleans trusted); nanoda / independent kernel; comparator CI (Linux + bubblewrap); vacuity of hypotheses (human read); meaning of HIGH findings (human read) (audit `20261211T101341`) |
+| 2026-12-11 | `python3 scripts/check-lean-sources.py` | 1db501f072e8 | exit code 0: Lean source requirements satisfied |
+| 2026-12-11 | `./scripts/verify-comparator.sh` (CI job "Check statement against solution") | 1db501f072e8 | NOT RUN at the time of this row (the comparator runs in CI only, on push to `main`; a later row quotes the run if there is one) |
+| 2026-12-11 | `conductor judge` / formalize judgment of the compressed development | 1db501f072e8 | NOT RUN (the rewrite was made outside a conductor run; §7) |
 | 2026-10-29 | `git diff --stat 1f2b0df9da90 d041020a04af -- '*.lean' lakefile.toml lean-toolchain lake-manifest.json comparator.json records.yaml conductor.toml` (Lean sources since 1f2b0df9da90: Challenge.lean module docstring only) | d041020a04af | ` Challenge.lean \| 20 +++++++++++++------- ⏎ 1 file changed, 13 insertions(+), 7 deletions(-)`; `git diff 1f2b0df9da90 d041020a04af -- Challenge.lean \| grep -E '^[-+][^-+]'`: 20 lines (7 removed, 13 added), all inside the `/-! ... -/` module docstring (file lines 18–27 and 37–39); no declaration, signature, docstring of a definition or record changed |
 | 2026-10-29 | `lake build Challenge` (lake build) | d041020a04af | exit code 0: Build completed successfully (8960 jobs). (longLine linter warnings only) |
 | 2026-10-26 | `lake build` (lake build; P-audit clone at this commit) | 1eed040421fe | rc=0 seconds=26.70 (audit quote `003-lake-build.txt`) |
@@ -328,9 +444,10 @@ in the lab and are identified here by sha256; the per-record comparison is the r
   - `SinkReset.five_two_reset_word_le`: AGREES
   - `SinkReset.five_two_exists_isAk_reset_ge`: AGREES
 
-The second reconstruction ran at commit 1eed040421fe; the §8 row quoting `git diff --stat` shows that the only later
-change to a Lean source is the `Challenge.lean` module docstring, so its comparison covers the statements of record at
-this commit.
+The second reconstruction ran at commit 1eed040421fe; the §8 rows quoting `git diff --stat` show that the only later
+changes to a Lean source are the `Challenge.lean` module docstring and the proofs in `SinkReset/Plan.lean`
+(commit 1db501f072e8), neither of which is a statement of record or a definition one uses, so its comparison covers
+the statements of record at this commit.
 
 Lean check of the reconstruction's equivalence with the statements of record: NOT RUN (not built in conductor v1; a
 human compares the statements above with §2).

@@ -22,6 +22,8 @@ points at a quoted row of `CORRESPONDENCE.md` §8 ("Build and audit record").
   (`status.main_results`, `alignment.statements`) are rendered from it.
 - `docs/PROOF.md` — the informal proof; `CORRESPONDENCE.md` — informal ↔ formal correspondence and the audit
   record.
+- `docs/COMPRESSION.md` — how the development was shortened after verification, written as the procedure to
+  follow on other repositories; `tools/compress/leancompress.py` — the three tools it uses.
 
 ## Building and checking
 
@@ -46,6 +48,12 @@ Ben Keene designed and ran the pipeline and reviewed CORRESPONDENCE.md. The proo
 the agents named per declaration in `CORRESPONDENCE.md` §7 ("Provenance"); commits keep their `Co-Authored-By`
 and `Astra-*` trailers. Agent agreement is never treated as evidence; the evidence is the Lean kernel and the
 CI comparator. Decisions of scope, promotion and submission are Ben Keene's.
+
+After verification, `SinkReset/Plan.lean` was compressed from 2149 to 1074 lines (commit `1db501f`, written by
+Claude Fable 5.2 in a session with Ben Keene; `CORRESPONDENCE.md` §7, "Compression after verification";
+procedure in `docs/COMPRESSION.md`). The statements of record, `Challenge.lean`, `Solution.lean` and
+`SinkReset/Basic.lean` are unchanged. Both Palomar versions below hold the development as it was before the
+compression.
 
 ## Palomar entry and citation
 
