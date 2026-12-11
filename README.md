@@ -53,7 +53,8 @@ After verification, `SinkReset/Plan.lean` was compressed from 2149 to 1074 lines
 Claude Fable 5.2 in a session with Ben Keene; `CORRESPONDENCE.md` §7, "Compression after verification";
 procedure in `docs/COMPRESSION.md`). The statements of record, `Challenge.lean`, `Solution.lean` and
 `SinkReset/Basic.lean` are unchanged. Both Palomar versions below hold the development as it was before the
-compression.
+compression. The compressed development is submitted as version 3 from the commit that adds this sentence; until
+that version is registered, version 2 is the one to cite.
 
 ## Palomar entry and citation
 

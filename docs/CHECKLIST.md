@@ -10,7 +10,37 @@ so items 1–7 cover the Lean sources of every later docs commit. Items 13–15 
 Note (2026-12-11). `SinkReset/Plan.lean` was compressed at commit 1db501f072e8 (`docs/COMPRESSION.md`), after
 both Palomar versions were registered. The ticks below are for the development as registered and are left as
 they were; they do not cover the compressed file. Its checks are the CORRESPONDENCE.md §8 rows dated 2026-12-11.
-A submission of the compressed development needs this checklist run again from item 1.
+Version 3 (2026-12-11): the compressed development, checked item by item. Commit 9d6f54c5 is the last commit
+before the one that adds this section; the submission commit differs from it in docs/CHECKLIST.md and README.md
+only, and its own CI and Palomar preflight runs are on the Actions page.
+
+- Items 1–4, 7, 11: CORRESPONDENCE.md §8 rows dated 2026-12-11 at 1db501f072e8 (`lake build`; `conductor audit`
+  CLEAN with L1 0 C / 0 H / 4 M, the four deliberate Challenge `sorry` bodies; sweep 115 checked, 0 flagged;
+  `leanchecker` rc 0 on four modules; fidelity EQUAL; `check-lean-sources.py` exit 0). No Lean source changed
+  after 1db501f072e8.
+- Item 5 (`leanchecker --fresh`): NOT RUN, as for versions 1 and 2.
+- Items 6, 13: GitHub Actions run 48812549780 at 9d6f54c5:
+        $ gh run view 48812549780 --json jobs --jq '.jobs[]|"\(.name): \(.conclusion)"'
+        Check metadata and Apache licence: success
+        Check where the README sends a submitter: success
+        Check statement against solution: success
+        Build with Lean: success
+        con-ron: accepted 7529 declarations (--verified)
+        Your solution is okay!
+- Items 8, 12 (run 2026-12-11 on the working tree at 9d6f54c5):
+        $ conductor package check .
+        check: OK (0 drift findings)
+        $ ruby scripts/validate-formalization.rb
+        formalization.yaml contains no TEMPLATE values
+- Item 9 (adversary, reviewer, statement reconstruction): not run again. These judge the statements of record,
+  and Challenge.lean and Solution.lean are byte-identical to version 2:
+        $ for f in Challenge.lean Solution.lean; do shasum -a 256 $f; done
+        5a7c1a697ff058ca2bd56a7c630e66649c2b321b822d595f7bb701e4ccd56e6c  Challenge.lean
+        41f75ba14acef9b0fb385ae0a3ce4865b72024fecd7d689b6191a9f4bb7c1ee5  Solution.lean
+  No formalize judgment of the rewritten proofs was made (CORRESPONDENCE.md §8, NOT RUN row).
+- Item 10 (human read of CORRESPONDENCE.md): the §7 subsection "Compression after verification" and the §8 rows
+  dated 2026-12-11 are new since Ben's read of 2026-10-26. NOT TICKED here; Ben's to do before submitting.
+- Item 14: the repository is public. Item 15: Ben's, with existing entry PALOMAR-2026-10-30-000003.
 
 - [x] 1. `lake build`, all targets  (pipeline)
       command: lake build
