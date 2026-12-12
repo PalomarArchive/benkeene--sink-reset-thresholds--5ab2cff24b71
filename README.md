@@ -5,10 +5,13 @@ Sharp reset thresholds for bounded-response synchronization games with a sink �
 Lean statements of the theorem of `docs/PROOF.md` §5: for `k = 1` or `n ≤ k + 3`, every `n`-state `A_k`
 automaton with a sink has a reset word of length at most `f k n = ∑_{i=1}^{n-1} ⌈i/k⌉`, and some such automaton has
 none shorter; in particular `M(5,2) = 6`. The informal proof is the VERIFIED packet claim_0001 of the conductor lab
-(cases of the Lipin–Volkov conjecture, arXiv:2601.18362, and of its ceiling-sum form). What is new: the endpoints
-`k = 1` (Rystsov's bound) and `k = n - 1` were known; the theorem adds `M(k+2,k) = k+2` and `M(k+3,k) = k+4` for
-`k ≥ 2`, including the non-divisible pairs `(4,2)` and `(5,3)`, which the Lipin–Volkov conjecture (stated for
-`k ∣ n-1` only) does not cover. The four statements of record
+(cases of the Lipin–Volkov conjecture, arXiv:2601.18362, and of its ceiling-sum form). Known from Lipin–Volkov and
+proved here independently: the endpoints `k = 1` (Rystsov's bound) and `k = n - 1`, and the lower bounds, which
+their automata `L^k_m` already give. Beyond that, `docs/PROOF.md` proves the upper bounds `M(k+2,k) ≤ k+2` and
+`M(k+3,k) ≤ k+4` for `k ≥ 2`, including the non-divisible pairs `(4,2)` and `(5,3)`, which the Lipin–Volkov
+conjecture (stated for `k ∣ n-1` only) does not cover. Priority for these is unknown: no proof was located in
+arXiv:2601.18362v1, the only source inspected in full; the CiE 2026 chapter was not inspected in full text. The
+four statements of record
 are proved in `Solution.lean` from the development `SinkReset/Plan.lean`; every statement about a build or check
 points at a quoted row of `CORRESPONDENCE.md` §8 ("Build and audit record").
 
@@ -53,8 +56,10 @@ After verification, `SinkReset/Plan.lean` was compressed from 2149 to 1074 lines
 Claude Fable 5.2 in a session with Ben Keene; `CORRESPONDENCE.md` §7, "Compression after verification";
 procedure in `docs/COMPRESSION.md`). The statements of record, `Challenge.lean`, `Solution.lean` and
 `SinkReset/Basic.lean` are unchanged. Both Palomar versions below hold the development as it was before the
-compression. The compressed development is submitted as version 3 from the commit that adds this sentence; until
-that version is registered, version 2 is the one to cite.
+compression. The compressed development is being submitted as version 3; until that version is registered,
+version 2 is the one to cite. Versions 1 and 2 say that `(5,2)` was the first pair on which the Lipin–Volkov
+conjecture "was open" and call the intermediate cases "new"; the documented literature search does not support a
+priority claim (first paragraph above), and the version-3 texts no longer make one.
 
 ## Palomar entry and citation
 
@@ -72,8 +77,7 @@ through the nanoda and con-ron kernels, using only `propext`, `Classical.choice`
 (codex:gpt-6-sol) is not human peer review and not an endorsement.
 
 Erratum to version 1: its Challenge.lean docstring, formalization.yaml and docs/CLAIM.md called `(5,2)` "the first pair that
-is neither endpoint"; `(4,2)` already is. `(5,2)` is the first non-endpoint pair with `k ∣ n-1`, the first on which the
-Lipin–Volkov conjecture itself was open. Version 2 carries the correction (docstring and prose only; no statement, definition
+is neither endpoint"; `(4,2)` already is. `(5,2)` is the first non-endpoint pair with `k ∣ n-1`. Version 2 carries the correction (docstring and prose only; no statement, definition
 or proof changed).
 
 Cite version 2 (Palomar's citation block for the registered record):

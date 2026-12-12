@@ -8,7 +8,7 @@ version: "v0.4"
 
 project:
   name: "Sharp reset thresholds for bounded-response synchronization games with a sink"
-  description: "Lean 4 / Mathlib statements of the theorem M(n,k) = sum_{i=1}^{n-1} ceil(i/k) for k = 1 or n <= k+3 (Lipin-Volkov k-game on automata with a sink), rendered as an upper and a lower bound, with the headline case M(5,2) = 6, proved in Solution.lean from the development SinkReset.Plan written in the conductor formalize run 2026-10-25_formalize-sinkresetthresholds. The endpoints k = 1 (Rystsov's tight bound n(n-1)/2) and k = n-1 were known from Lipin-Volkov; the new content is M(k+2,k) = k+2 and M(k+3,k) = k+4 for k >= 2, including the non-divisible pairs (4,2) and (5,3), which the Lipin-Volkov conjecture (stated for k | n-1 only) does not cover; (5,2) is the first pair with k | n-1 that is neither endpoint, i.e. the first pair on which the Lipin-Volkov conjecture itself was open ((4,2) is the first non-endpoint pair of all)."
+  description: "Lean 4 / Mathlib statements of the theorem M(n,k) = sum_{i=1}^{n-1} ceil(i/k) for k = 1 or n <= k+3 (Lipin-Volkov k-game on automata with a sink), rendered as an upper and a lower bound, with the case M(5,2) = 6, proved in Solution.lean from the development SinkReset.Plan. Attribution. Lipin and Volkov (arXiv:2601.18362) prove M(n,n-1) = n-1, recall Rystsov's tight bound M(n,1) = n(n-1)/2, and exhibit automata L^k_m with reset threshold sum_{i=1}^{n-1} ceil(i/k), which already give the lower bound in the intermediate cases n = k+2 and n = k+3, including (5,2). The statements of record prove these known results independently (the lower bounds by other witnesses, docs/PROOF.md Lemmas 12 to 14). The remaining content is the upper bounds M(k+2,k) <= k+2 and M(k+3,k) <= k+4 for k >= 2 (docs/PROOF.md Proposition 10), which with the known lower bounds give equality; this includes the non-divisible pairs (4,2) and (5,3), which the Lipin-Volkov conjecture (stated for k | n-1 only) does not cover. Priority is unknown. The only source inspected in full is arXiv:2601.18362v1 (sections 2.1 and 3.4), in which no proof of these upper bounds was located; the later conference chapter (CiE 2026, doi:10.1007/978-3-032-31348-5_24) was not inspected in full text, and no wider literature search is documented. Arithmetically, (5,2) is the first pair with k | n-1 that is neither endpoint, and (4,2) is the first non-endpoint pair of all. Production. The development was written in the conductor formalize run 2026-10-25_formalize-sinkresetthresholds (GPT-6 Astra planner and reviewer, Claude Opus prover) and rewritten on 2026-12-11 by Claude Fable 5.2 in a Claude Code session outside that run (SinkReset/Plan.lean, 2149 to 1074 lines; the statements, Solution.lean and SinkReset/Basic.lean unchanged). The October judgment and model reviews cover the October development only; the rewrite was checked mechanically (build, axiom sweep, leanchecker, statement fidelity, comparator; CORRESPONDENCE.md section 8) and has had no model or external review."
   authors:
     - "Ben Keene"
   license: "Apache-2.0"
@@ -54,34 +54,48 @@ fidelity:
     explicit; [NeZero n] gives the sink 0 : Fin n. See CORRESPONDENCE.md sections 3 to 5.
 
 sources:
-  - title: "Sharp reset thresholds for bounded-response synchronization games with a sink (proof of record, unpublished; docs/PROOF.md)"
-    authors: ["Ben Keene"]
-    type: "original-proof"
-    relationship: other
-    note: >-
-      Proof text written by Claude Opus (conductor prove run 2026-10-24_prove-claim-0001, job att-1) from the
-      conjectured claim; three adversary rounds and three reviewer rounds by GPT-6 Astra (all findings minor,
-      repaired); an independent GPT-6 Astra proof (ind-1) and a fresh isolated re-proof (rep-1), both PROVED;
-      Opus comparison AGREES; joint judgment Opus ACCEPT 0.96, Astra ACCEPT 0.98; approved VERIFIED by Ben Keene
-      on 2026-10-25 (lab claim_0001). No external human review.
   - title: "Adversarial Synchronization"
     authors: ["Anton E. Lipin", "Mikhail V. Volkov"]
-    type: "article"
+    type: "paper"
     id: "https://arxiv.org/abs/2601.18362"
-    relationship: background
+    location: "v1; section 2.1 (k-game, A_k automata), section 3.4 (automata L^k_m, conjecture)"
+    relationship: independently-proves
+    author_endorsement: not-contacted
     note: >-
-      Defines the k-game and A_k automata (section 2.1), proves M(n,1) = n(n-1)/2 and M(n,n-1) = n-1, exhibits the
-      automata L_m^k with reset threshold sum_{i=1}^{n-1} ceil(i/k), and conjecture (section 3.4) that
-      M(n,k) = (n-1+k)(n-1)/(2k) whenever k divides n-1 (which equals the ceiling sum there). The statements of
-      record settle the conjecture's cases with k | n-1 and (k = 1 or n <= k+3), and the stronger ceiling-sum
-      form, which Lipin-Volkov do not conjecture, for every k = 1 or n <= k+3.
+      Known before this project and proved here independently: the endpoint results M(n,1) = n(n-1)/2 (Rystsov's
+      bound, recalled by Lipin-Volkov) and M(n,n-1) = n-1, and the lower bound M(n,k) >= sum_{i=1}^{n-1} ceil(i/k),
+      which their automata L^k_m give in the intermediate cases n = k+2 and n = k+3 (docs/PROOF.md section 4 notes
+      that the range k+2 <= n <= 2k+1 is covered by L^k_m). The statements of record SinkReset.exists_isAk_reset_ge
+      and SinkReset.five_two_exists_isAk_reset_ge are therefore independent proofs of known lower bounds, by
+      different witnesses (path, transposition and cycle automata, PROOF.md Lemmas 12 to 14), and
+      SinkReset.reset_word_le_of_isAk is an independent proof of a known bound at k = 1 and at n = k+1 (the cases
+      k >= n of the statements of record are not treated in the source). Not located
+      in this source: the upper bounds M(k+2,k) <= k+2 and M(k+3,k) <= k+4 for k >= 2 (so
+      SinkReset.five_two_reset_word_le, M(5,2) <= 6), which are proved in docs/PROOF.md Proposition 10. Lipin and
+      Volkov conjecture (section 3.4) M(n,k) = (n-1+k)(n-1)/(2k) whenever k divides n-1, which equals the ceiling
+      sum there; they do not state the ceiling-sum form for the non-divisible pairs. Priority for the intermediate
+      upper bounds is unknown: this version (v1) is the only source inspected in full.
+  - title: "Sharp reset thresholds for bounded-response synchronization games with a sink (the project's proof account, unpublished; docs/PROOF.md)"
+    authors: ["Ben Keene"]
+    type: "other"
+    id: "docs/PROOF.md"
+    relationship: other
+    note: >-
+      The informal proof that the Lean development follows, for all four statements of record, including the
+      intermediate upper bounds not located in the Lipin-Volkov paper. Proof text written by Claude Opus (conductor
+      prove run 2026-10-24_prove-claim-0001, job att-1) from the conjectured claim; three adversary rounds and three
+      reviewer rounds by GPT-6 Astra (all findings minor, repaired); an independent GPT-6 Astra proof (ind-1) and a
+      fresh isolated re-proof (rep-1), both PROVED; Opus comparison AGREES; joint judgment Opus ACCEPT 0.96, Astra
+      ACCEPT 0.98; approved VERIFIED by Ben Keene on 2026-10-25 (lab claim_0001). No external human review.
   - title: "Adversarial Synchronization and Reset Length (CiE 2026)"
     authors: ["Anton E. Lipin", "Mikhail V. Volkov"]
-    type: "article"
+    type: "paper"
     id: "https://doi.org/10.1007/978-3-032-31348-5_24"
     relationship: background
+    author_endorsement: not-contacted
     note: >-
-      Conference version; not inspected in full text (PROOF.md Appendix B item 1).
+      Conference version; not inspected in full text (PROOF.md Appendix B item 1). Whether it contains the
+      intermediate upper bounds is not known to this project.
 
 related_formalizations: []
 
@@ -108,9 +122,31 @@ automation:
         respond, review, reprove, compare, condense, joint. Formal roles (planner, prover, judge, reviewer-formal,
         statement reconstruction) are those of conductor/formalize (conductor/prompts: planner, lean_prover,
         lean_prover_stream, adversary, reviewer, statement_recon).
+    - method: agent
+      models: ["Claude Fable 5.2 (Anthropic): rewrite of SinkReset/Plan.lean, 2026-12-11"]
+      framework: "Claude Code (interactive session with Ben Keene; not a conductor run)"
+      tool_setup: >-
+        After both earlier registered versions, Claude Fable 5.2 rewrote SinkReset/Plan.lean from 2149 to 1074 lines
+        (commit 1db501f072e8) and wrote every changed line: 66 declarations unreachable from the statements of record
+        removed, the remaining proofs restructured by hand against docs/PROOF.md, then mechanical shortening passes
+        (docs/COMPRESSION.md for the procedure; CORRESPONDENCE.md section 7, "Compression after verification", for
+        the 69 remaining declarations). Challenge.lean's statements, Solution.lean and SinkReset/Basic.lean were not
+        changed. Checks on the rewrite, all mechanical: lake build; conductor audit CLEAN at 1db501f072e8 (static
+        scan, axiom sweep 115 constants 0 flagged, leanchecker on four modules, statement fidelity EQUAL); type
+        fingerprints of the statements of record and of every constant outside SinkReset.Plan equal to those before
+        the rewrite; the CI comparator (con-ron, nanoda, default kernel). The conductor formalize judgment and the
+        GPT-6 Astra adversary and reviewer rounds of October were not repeated on the rewrite.
+      cost:
+        wall_time: "one session, 2026-12-11"
+        spend_usd: "subscription-based"
+        hardware: "local machine plus subscription model access"
+      prompting_notes: >-
+        Interactive requests from Ben Keene to compress and simplify the Lean development without changing the
+        statements of record.
   spend_usd: "subscription-based"
   notes: >-
-    Challenge.lean definitions and records.yaml were written by Claude (Fable 5.1) in the conductor session that
+    The proofs in the submitted SinkReset/Plan.lean are the December 2026 rewrite by Claude Fable 5.2 (second method
+    above) of the October 2026 development (first method above). Challenge.lean definitions and records.yaml were written by Claude (Fable 5.1) in the conductor session that
     packaged the claim, from PROOF.md section 0 and CLAIM.md "Definitions"; the informal proof by Claude Opus; the
     reviews by GPT-6 Astra. Agent agreement is never treated as evidence; the evidence is the Lean kernel and the
     CI comparator.
@@ -118,10 +154,10 @@ automation:
 review:
   status: self-assessed
   reviewers:
-    - "Ben Keene (read GATE_REPORT.md and approved VERIFIED, 2026-10-25; read CORRESPONDENCE.md in full, 2026-10-26, and approved FORMALLY_VERIFIED the same day, gate rule F10, at commit 1eed040421fe0121e8bfaceb8cc4d35653531314)"
-    - "GPT-6 Astra (formal review in run 2026-10-25_formalize-sinkresetthresholds: adversary and reviewer, framings meaning and trust; both reviewers ACCEPT_WITH_FIXES, confidence 0.98, recommending FORMALLY_VERIFIED; the fixes are documentation, all applied: this file and CORRESPONDENCE.md at commit 0adf35d, the Challenge.lean module docstring attribution at commit d041020a04af)"
-    - "GPT-6 Astra (independent prover ind-1; adversary adv-r1, adv-r2, adv-r3.2; reviewer rev-r1, rev-r2, rev-r3.2; re-prover rep-1; 2026-10-24)"
-    - "Claude Opus (comparison cmp-1.3 of the two proofs, AGREES; joint integrity read joint-1.2, ACCEPT 0.96; 2026-10-24)"
+    - "Ben Keene (read GATE_REPORT.md and approved VERIFIED, 2026-10-25; read CORRESPONDENCE.md in full, 2026-10-26, and approved FORMALLY_VERIFIED the same day, gate rule F10, at commit 1eed040421fe0121e8bfaceb8cc4d35653531314; covers the October development, not the December rewrite of SinkReset/Plan.lean)"
+    - "GPT-6 Astra (formal review in run 2026-10-25_formalize-sinkresetthresholds: adversary and reviewer, framings meaning and trust; both reviewers ACCEPT_WITH_FIXES, confidence 0.98, recommending FORMALLY_VERIFIED; the fixes are documentation, all applied: this file and CORRESPONDENCE.md at commit 0adf35d, the Challenge.lean module docstring attribution at commit d041020a04af; reviewed revisions: the October development up to commit 0adf35d, not the December rewrite)"
+    - "GPT-6 Astra (independent prover ind-1; adversary adv-r1, adv-r2, adv-r3.2; reviewer rev-r1, rev-r2, rev-r3.2; re-prover rep-1; 2026-10-24; informal proof docs/PROOF.md only)"
+    - "Claude Opus (comparison cmp-1.3 of the two proofs, AGREES; joint integrity read joint-1.2, ACCEPT 0.96; 2026-10-24; informal proof docs/PROOF.md only)"
   notes: >-
     Informal proof: adversary rounds ACCEPT_WITH_FIXES, all findings repaired; final reviewer ACCEPT 0.98 with
     every finding RESOLVED; independent and isolated re-proofs PROVED; gate hard rules PKT, LINK, SM, INTEGRITY
@@ -129,7 +165,13 @@ review:
     mathematical). Formal statements and proofs: reviewed in the formalize run (CORRESPONDENCE.md sections 7
     to 9); findings 20261025T134323 #1-2 and 20261025T135453 #1-2 were documentation defects (this file,
     CORRESPONDENCE.md, the Challenge.lean docstring's attribution of the Lipin-Volkov conjecture), answered in the
-    packet's RESPONSE_CLAUDE.md and repaired here; no mathematical finding.
+    packet's RESPONSE_CLAUDE.md and repaired here; no mathematical finding. Revisions covered: every review above
+    was of the informal proof or of the October development (SinkReset/Plan.lean as at commits 1eed040421fe to
+    a63d7a7, 2149 lines). The submitted SinkReset/Plan.lean is the rewrite of 2026-12-11 (commit 1db501f072e8, by
+    Claude Fable 5.2), which no reviewer, model or human, has reviewed; its checks are mechanical only and are
+    quoted in CORRESPONDENCE.md section 8 (rows dated 2026-12-11 and later): lake build, conductor audit CLEAN,
+    axiom sweep, leanchecker, statement fidelity EQUAL, CI comparator. The statements of record are unchanged
+    since the October reviews.
 
 known_gaps: []
 
